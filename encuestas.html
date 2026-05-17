@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Encuestas - Lee y Triunfa</title>
+    <link rel="stylesheet" href="style.css"> 
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;700&display=swap" rel="stylesheet">
+    
+  <style>
+        /* --- 📖 EFECTO HOJA DE LIBRO EN 3D REAL --- */
+        .book-perspective-container {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            z-index: 9999;
+            pointer-events: none;
+            perspective: 1800px; /* Profundidad 3D */
+        }
+
+        .book-page-3d {
+            position: absolute;
+            top: 0;
+            right: 0;
+            width: 50vw; /* Ocupa media pantalla */
+            height: 100vh;
+            background: #ffe4c4; /* Color crema base */
+            transform-origin: left center; /* Bisagra en el centro */
+            transform-style: preserve-3d;
+            animation: flipPage3D-Entrance 1.4s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+            box-shadow: inset 20px 0 40px rgba(92, 58, 33, 0.1), -10px 10px 20px rgba(0, 0, 0, 0.15);
+        }
+
+        .book-page-3d::before {
+            content: '';
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            background: #f5dcbc; /* Reverso de la página */
+            backface-visibility: hidden;
+            transform: rotateY(180deg);
+        }
+
+        @keyframes flipPage3D-Entrance {
+            0% { transform: rotateY(0deg); opacity: 1; }
+            70% { transform: rotateY(-120deg); opacity: 1; }
+            100% { transform: rotateY(-180deg); opacity: 0; }
+        }
+
+        .book-page-3d.exit {
+            transform: rotateY(-180deg);
+            opacity: 0;
+            animation: flipPage3D-Exit 1.0s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+        }
+
+        @keyframes flipPage3D-Exit {
+            0% { transform: rotateY(-180deg); opacity: 0; }
+            30% { opacity: 1; }
+            100% { transform: rotateY(0deg); opacity: 1; }
+        }
+
+        /* --- ESTILOS GENERALES DE LA WEB --- */
+        body {
+            font-family: 'Poppins', sans-serif;
+            background-color: #ffe4c4;
+            background-image: linear-gradient(rgba(255, 228, 196, 0.88), rgba(255, 228, 196, 0.88)), url('./Gemini_Generated_Image_wtla1mwtla1mwtla.png');
+            background-repeat: repeat;
+            background-size: 600px;
+            background-attachment: fixed;
+            margin: 0;
+            padding: 0;
+        }
+
+        .content-wrapper {
+            display: flex;
+            min-height: 100vh;
+            width: 100%;
+            margin: 0;
+            padding: 0;
+            animation: fadeInContent 1s ease-in-out forwards;
+        }
+
+        @keyframes fadeInContent {
+            from { opacity: 0; transform: scale(0.98); }
+            to { opacity: 1; transform: scale(1); }
+        }
+
+        /* --- DISEÑO DE PANTALLA DIVIDIDA --- */
+        .column-left {
+            flex: 1.1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            padding: 20px;
+        }
+
+        .img-ilustracion {
+            width: 100%;
+            height: 100vh;
+            object-fit: cover;
+            object-position: center;
+        }
+
+        .column-right {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            padding: 20px 60px;
+            box-sizing: border-box;
+        }
+
+        .header-block {
+            margin-bottom: 30px;
+            text-align: center;
+        }
+
+        .header-block h1 {
+            color: #5C3A21;
+            font-size: 42px;
+            margin: 0 0 10px 0;
+            font-weight: 700;
+        }
+
+        .header-block p {
+            color: #5C3A21;
+            font-size: 16px;
+            margin: 0;
+        }
+
+        .surveys-block {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+            width: 100%;
+            max-width: 650px;
+        }
+
+        .survey-card {
+            background: rgba(255, 255, 255, 0.5);
+            border: 2px solid #5C3A21;
+            border-radius: 20px;
+            padding: 40px;
+            display: flex;
+            align-items: center;
+            gap: 30px;
+            text-decoration: none;
+            color: #5C3A21;
+            transition: transform 0.3s;
+            box-sizing: border-box;
+        }
+
+        .survey-card:hover {
+            transform: scale(1.02);
+            background: rgba(255, 255, 255, 0.75);
+        }
+
+        .survey-icon {
+            width: 80px;
+            height: 80px;
+            object-fit: contain;
+        }
+
+        .survey-info h2 {
+            margin: 0 0 10px 0;
+            font-size: 24px;
+        }
+
+        .footer-block {
+            margin-top: 40px;
+            width: 100%;
+            display: flex;
+            justify-content: center;
+        }
+
+        .btn-volver {
+            color: #5C3A21;
+            text-decoration: underline;
+            font-weight: bold;
+        }
+
+        /* --- MÓVIL RESPONSIVE --- */
+        @media (max-width: 1024px) {
+            .content-wrapper { flex-direction: column; }
+            .column-right { padding: 40px 20px; align-items: center; }
+            .header-block, .surveys-block { text-align: center; align-items: center; }
+            .img-ilustracion { max-width: 350px; height: auto; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="slime-overlay">
+        <div class="slime-drop" style="--d: 1; --w: 20%;"></div>
+        <div class="slime-drop" style="--d: 3; --w: 40%;"></div>
+        <div class="slime-drop" style="--d: 2; --w: 60%;"></div>
+        <div class="slime-drop" style="--d: 4; --w: 80%;"></div>
+        <div class="slime-drop" style="--d: 1.5; --w: 100%;"></div>
+    </div>
+
+    <div class="content-wrapper">
+        
+        <div class="column-left">
+            <img src="./fe3d8973ae5a4d8998a479675ff03dea-Photoroom.png" alt="Persona respondiendo encuesta" class="img-ilustracion">
+        </div>
+
+        <div class="column-right">
+            
+            <div class="header-block">
+                <h1>Nuestras Encuestas</h1>
+                <p>Tu opinión nos ayuda a mejorar la experiencia lectora.</p>
+            </div>
+
+            <div class="surveys-block">
+                <a href="https://forms.gle/ErUA2jxzReskaNa49" target="_blank" class="survey-card">
+                    <img src="./image-removebg-preview (44).png" alt="Icono" class="survey-icon">
+                    <div class="survey-info">
+                        <h2>Hábitos de Lectura Actuales</h2>
+                        <p>¿Cuánto tiempo dedicas a leer?</p>
+                    </div>
+                </a>
+
+                <a href="https://forms.gle/qGKaeRSxvJmD3twT6" target="_blank" class="survey-card">
+                    <img src="./image-removebg-preview (45).png" alt="Icono" class="survey-icon">
+                    <div class="survey-info">
+                        <h2>Tus gustos Literarios</h2>
+                        <p>¡Cuéntanos qué géneros te gustan!</p>
+                    </div>
+                </a>
+            </div>
+                <div class="footer-block">
+                    <a href="../inicio.html" class="btn-volver">← Volver al inicio</a>
+                </div>
+            
+            </div>
+
+    </div>
+    <script>    
+        const overlay = document.querySelector('.book-page-overlay');
+        const vistaInicio = document.getElementById('vista-inicio');
+        const vistaEncuestas = document.getElementById('vista-encuestas');
+
+        // 1. Ir de Inicio a Encuestas
+        document.querySelector('.btn-encuestas').addEventListener('click', function(e) {
+            e.preventDefault();
+            
+            // Lanza la animación de cerrar la página hacia la izquierda
+            overlay.className = 'book-page-overlay HaciaEncuestas';
+            
+            // Justo en la mitad del giro (500ms), hacemos el cambio de contenido de fondo
+            setTimeout(() => {
+                vistaInicio.classList.remove('activa');
+                vistaEncuestas.classList.add('activa');
+            }, 500); 
+        });
+
+        // 2. Volver de Encuestas a Inicio (YA INTEGRADO CORRECTAMENTE)
+        document.getElementById('btn-volver-inicio').addEventListener('click', function(e) {
+            e.preventDefault();
+            
+            // Lanza la animación inversa (abrir la página hacia la derecha)
+            overlay.className = 'book-page-overlay HaciaInicio';
+            
+            // En la mitad del giro, regresamos la vista original sin recargar
+            setTimeout(() => {
+                vistaEncuestas.classList.remove('activa');
+                vistaInicio.classList.add('activa');
+            }, 500);
+        });
+    </script>
+</body>
+<div class="book-perspective-container">
+        <div class="book-page-3d"></div>
+    </div>
+</html>
